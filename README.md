@@ -1,16 +1,92 @@
-# React + Vite
+# MUJIX Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal portfolio for **Mujibur Rahman A** — frontend and React developer.
+The site is a single-page React application built with Vite and Tailwind CSS,
+with a light/dark theme, reduced-motion support, and a mobile-first layout.
 
-Currently, two official plugins are available:
+## Tech stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- React 19
+- Vite 7
+- Tailwind CSS 4
+- Framer Motion (subtle entrance and hover animations)
+- Lucide React (icons)
 
-## React Compiler
+All portfolio copy lives in [`src/data/portfolio.js`](src/data/portfolio.js).
+Components render that data and hide anything that is empty or `null`, so there
+are no broken links or placeholder facts on the page.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Getting started
 
-## Expanding the ESLint configuration
+```bash
+npm install
+npm run dev
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Scripts
+
+| Command           | Description                          |
+| ----------------- | ------------------------------------ |
+| `npm run dev`     | Start the Vite development server    |
+| `npm run build`   | Create a production build in `dist/` |
+| `npm run preview` | Preview the production build locally |
+| `npm run lint`    | Run ESLint                           |
+
+## Content and assets
+
+- Content: `src/data/portfolio.js`
+- Global design tokens and theme: `src/index.css`
+- Favicon and social preview assets: `public/`
+- Brand asset generator: `scripts/generate-brand-assets.ps1`
+
+Regenerate the social preview and raster icons after changing the brand:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/generate-brand-assets.ps1
+```
+
+This produces:
+
+- `public/og-image.png` (1200 × 630 Open Graph / Twitter preview)
+- `public/favicon-32x32.png`
+- `public/apple-touch-icon.png`
+
+The source favicon is `public/favicon.svg`.
+
+## SEO and social sharing
+
+`index.html` contains the page title, description, keywords, author, theme
+colors, Open Graph tags, Twitter Card tags, and favicon references.
+
+`site.url` in `src/data/portfolio.js` is `null`, so a canonical URL and
+`og:url` are intentionally omitted rather than guessing a production domain.
+Once a real domain exists, set `site.url` and add the matching canonical and
+`og:url` tags. Social scrapers prefer an absolute `og:image` URL, so update the
+image URLs at the same time.
+
+## Resume
+
+The resume PDF is **not** included in this repository. The resume button stays
+disabled (`profile.resume.enabled` is `false`) until a real
+`public/Mujibur-Rahman-A-Resume.pdf` exists and the link is verified.
+
+## Deployment (Vercel)
+
+Vercel auto-detects the Vite setup. No `vercel.json` is required.
+
+- Build command: `npm run build`
+- Output directory: `dist`
+- Environment variables: none
+- Node.js: any current LTS version
+
+`public/404.html` is copied to `dist/404.html`, so Vercel serves the branded
+not-found page for unknown paths. All navigation uses hash anchors on the
+single page, so no SPA rewrite rules are needed.
+
+## Accessibility and performance
+
+- Semantic landmarks, one `h1` per page, and a visible-on-focus skip link.
+- Keyboard-friendly navigation, visible focus styles, and Escape-to-close menu.
+- Reduced-motion support through CSS and `useReducedMotion()`.
+- Lazy-loaded, fixed-ratio project imagery to avoid layout shift.
+- No analytics, secrets, or third-party scripts beyond Google Fonts.

@@ -2,9 +2,82 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>mujix-portfolio</title>
+    <meta name="color-scheme" content="light dark" />
+
+    <title>Mujibur Rahman A | Frontend &amp; React Developer — MUJIX</title>
+    <meta
+      name="description"
+      content="Mujibur Rahman A (MUJIX) is a frontend and React developer from Tiruchirappalli, India, building accessible interfaces and Python automations."
+    />
+    <meta
+      name="keywords"
+      content="Mujibur Rahman A, MUJIX, MUJIX portfolio, frontend developer, React developer, Python developer, JavaScript, React.js, Tailwind CSS, web accessibility, responsive web design, Tiruchirappalli, Tamil Nadu, India"
+    />
+    <meta name="author" content="Mujibur Rahman A" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#f6f5f2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+    <!-- Open Graph. A canonical URL and og:url are intentionally omitted until a real production domain is configured. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MUJIX" />
+    <meta property="og:title" content="Mujibur Rahman A | Frontend &amp; React Developer" />
+    <meta
+      property="og:description"
+      content="Mujibur Rahman A (MUJIX) is a frontend and React developer from Tiruchirappalli, India. He builds fast, accessible interfaces and uses Python to automate the rest. Open to internships and entry-level roles."
+    />
+    <meta property="og:image" content="/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="MUJIX portfolio preview with the name Mujibur Rahman A, frontend and React developer"
+    />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Mujibur Rahman A | Frontend &amp; React Developer" />
+    <meta
+      name="twitter:description"
+      content="Frontend and React developer from Tiruchirappalli, India. Fast, accessible interfaces plus Python automation. Open to internships and entry-level roles."
+    />
+    <meta name="twitter:image" content="/og-image.png" />
+    <meta
+      name="twitter:image:alt"
+      content="MUJIX portfolio preview with the name Mujibur Rahman A, frontend and React developer"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400..600&display=swap"
+    />
+
+    <script>
+      (function () {
+        var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = dark ? 'dark' : 'light';
+        try {
+          var saved = localStorage.getItem('mujix-theme');
+          if (saved === 'light' || saved === 'dark') theme = saved;
+        } catch (e) {
+          /* storage unavailable: keep system preference */
+        }
+        document.documentElement.setAttribute('data-theme', theme);
+        var themeColor = theme === 'dark' ? '#0b0b0c' : '#f6f5f2';
+        document.querySelectorAll('meta[name="theme-color"]').forEach(function (meta) {
+          meta.setAttribute('content', themeColor);
+        });
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
