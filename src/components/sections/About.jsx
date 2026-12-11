@@ -15,38 +15,76 @@ function About() {
   return (
     <Section id="about" eyebrow={eyebrow} title={title}>
       <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
-        <Reveal className="lg:col-span-7">
-          <p className="text-base leading-relaxed text-muted sm:text-lg">
-            {about.summary}
-          </p>
-        </Reveal>
+        <div className="lg:col-span-7">
+          <Reveal>
+            <p className="text-base leading-relaxed text-muted sm:text-lg">
+              {about.summary}
+            </p>
+          </Reveal>
 
-        <ul className="grid gap-4 sm:grid-cols-3 lg:col-span-5 lg:grid-cols-1">
-          {about.facts.map((fact, index) => {
-            const Icon = factIcons[fact.label] || Compass;
-            return (
-              <li key={fact.label} className="flex">
-                <Reveal
-                  delay={index * 0.06}
-                  className="flex w-full items-start gap-4 rounded-lg border border-line bg-surface p-5 transition-colors hover:border-accent/50"
-                >
-                  <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-md border border-line bg-canvas text-accent">
-                    <Icon size={18} aria-hidden="true" />
-                  </span>
-                  <div className="min-w-0">
-                    <p className="text-xs font-medium uppercase tracking-wider text-muted">
-                      {fact.label}
-                    </p>
-                    <p className="mt-1 font-display text-base font-semibold text-ink">
-                      {fact.value}
-                    </p>
-                  </div>
-                </Reveal>
-              </li>
-            );
-          })}
-        </ul>
+          <ul className="mt-8 grid gap-4 sm:grid-cols-3">
+            {about.facts.map((fact, index) => {
+              const Icon = factIcons[fact.label] || Compass;
+              return (
+                <li key={fact.label} className="flex">
+                  <Reveal
+                    delay={index * 0.06}
+                    className="flex w-full items-start gap-4 rounded-lg border border-line bg-surface p-5 transition-colors hover:border-accent/50"
+                  >
+                    <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-md border border-line bg-canvas text-accent">
+                      <Icon size={18} aria-hidden="true" />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-xs font-medium uppercase tracking-wider text-muted">
+                        {fact.label}
+                      </p>
+                      <p className="mt-1 font-display text-base font-semibold text-ink">
+                        {fact.value}
+                      </p>
+                    </div>
+                  </Reveal>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+
+        {about.photo?.src && (
+          <Reveal delay={0.1} className="lg:col-span-5">
+            <figure>
+              <img
+                src={about.photo.src}
+                alt={about.photo.alt}
+                width={about.photo.width}
+                height={about.photo.height}
+                loading="lazy"
+                decoding="async"
+                className="mx-auto w-full max-w-xs rounded-lg border border-line bg-surface object-cover object-[50%_30%] shadow-pop sm:max-w-sm lg:max-w-sm"
+              />
+            </figure>
+          </Reveal>
+        )}
       </div>
+
+      {about.gallery?.src && (
+        <Reveal className="mt-12">
+          <div className="grid items-center gap-6 rounded-lg border border-line bg-surface p-4 sm:grid-cols-[minmax(0,16rem)_1fr] sm:p-6">
+            <img
+              src={about.gallery.src}
+              alt={about.gallery.alt}
+              width={about.gallery.width}
+              height={about.gallery.height}
+              loading="lazy"
+              decoding="async"
+              className="mx-auto w-full max-w-xs rounded-md border border-line bg-canvas object-cover object-[50%_30%] sm:mx-0 sm:max-w-none"
+            />
+            <div>
+              <h3 className="font-display text-lg font-bold text-ink">Gallery</h3>
+              <p className="mt-2 text-muted">{about.gallery.caption}</p>
+            </div>
+          </div>
+        </Reveal>
+      )}
     </Section>
   );
 }

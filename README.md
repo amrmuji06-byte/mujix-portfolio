@@ -38,6 +38,21 @@ npm run dev
 - Global design tokens and theme: `src/index.css`
 - Favicon and social preview assets: `public/`
 - Brand asset generator: `scripts/generate-brand-assets.ps1`
+- Personal photos: `public/images/` (`portrait-hero.webp`, `about-outdoor.webp`,
+  `gallery-outdoor.webp`)
+- Certificate scans: `public/images/certificates/` (`*-thumb.webp` cards,
+  larger `*.webp` for the lightbox)
+- Certification data: the single `credentials` list in `src/data/portfolio.js`
+
+All certification, course and program entries come from that one `credentials`
+list. Entries with a `thumbSrc` show a scan and open a lightbox; entries without
+one render as text-only cards. Titles, issuers and years are transcribed from
+the actual documents — never guessed. NSIC is spelled the same everywhere.
+
+Certificate scans can contain personal data such as names, verification codes,
+certificate IDs and QR codes. Blur or crop anything you do not want public before
+deploying, and regenerate both the `*-thumb.webp` and full-size file.
+
 
 Regenerate the social preview and raster icons after changing the brand:
 

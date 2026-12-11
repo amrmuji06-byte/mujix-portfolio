@@ -4,6 +4,12 @@
 // Rules:
 //  - Never invent facts. Anything unknown is `null` / empty with a TODO.
 //  - Components hide any element whose value is missing, so no broken links.
+//
+// IMAGE SLOTS — swap the paths below; no component hardcodes an image path.
+//  hero.portrait.src                -> Hero portrait
+//  about.photo.src                  -> About photo
+//  about.gallery.src                -> About gallery card
+//  credentials[].thumbSrc/fullSrc   -> certificate card + lightbox
 
 export const site = {
   name: "Mujibur Rahman A",
@@ -73,6 +79,19 @@ export const about = {
     { label: "Education", value: "B.E. Computer Science and Engineering" },
     { label: "Focus", value: "Frontend / React, with Python" },
   ],
+  photo: {
+    src: "/images/about-outdoor.webp",
+    alt: "Mujibur Rahman A outdoors",
+    width: 900,
+    height: 1200,
+  },
+  gallery: {
+    src: "/images/gallery-outdoor.webp",
+    alt: "Outdoor photograph of Mujibur Rahman A",
+    width: 800,
+    height: 1067,
+    caption: "A moment away from the keyboard.",
+  },
 };
 
 export const skills = [
@@ -187,7 +206,7 @@ export const experience = [
     id: "nisc",
     kind: "internship",
     role: "Front End Development Intern",
-    org: "NISC",
+    org: "NSIC",
     period: "Feb 2025 – Mar 2025",
     bullets: [
       "Built and maintained responsive user interfaces with HTML, CSS and JavaScript.",
@@ -217,13 +236,107 @@ export const education = {
   cgpa: "7.57",
 };
 
-export const certifications = [
-  { title: "Front-end Development", issuer: "NISC", year: "2025" },
-  { title: "Python Programming", issuer: "Scripting Spider", year: "2025" },
-  { title: "Graphic Designing", issuer: "Scripting Spider", year: "2025" },
-  // TODO: add the issuers for the two below if you want them shown.
-  { title: "AWS Cloud Architecting", issuer: null, year: "2026" },
-  { title: "ICT Certificate", issuer: null, year: "2026" },
+// Single source of truth for every certificate, course and program.
+// Titles, issuers and years are transcribed from the scans or the supplied
+// résumé — never guessed. `type` is the honest label shown on the card.
+//
+// A credential with `thumbSrc` has a scan: the thumbnail renders in the card and
+// `fullSrc` (or the thumbnail itself) is only requested when the lightbox opens.
+// A credential without `thumbSrc` renders as a text-only card with no image UI.
+export const credentials = [
+  {
+    id: "forage-ai-workplace",
+    title: "Using AI in the Workplace Job Simulation",
+    type: "Virtual experience program",
+    issuer: "Forage",
+    year: "2026",
+    thumbSrc: "/images/certificates/forage-ai-workplace-thumb.webp",
+    thumbWidth: 800,
+    thumbHeight: 565,
+    fullSrc: "/images/certificates/forage-ai-workplace.webp",
+    fullWidth: 1280,
+    fullHeight: 904,
+    alt: "Forage certificate of completion for Using AI in the Workplace Job Simulation, awarded to Mujibur Rahman A in December 2026",
+  },
+  {
+    id: "ibm-lifelong-professional-skills",
+    title: "Lifelong Professional Skills",
+    type: "Certificate",
+    issuer: "IBM SkillsBuild",
+    year: "2026",
+    thumbSrc: "/images/certificates/ibm-lifelong-professional-skills.webp",
+    thumbWidth: 800,
+    thumbHeight: 618,
+    alt: "IBM SkillsBuild certificate for Lifelong Professional Skills, issued to Mujibur Rahman A in August 2026",
+  },
+  {
+    id: "ibm-ai-fundamentals",
+    title: "AI Fundamentals: Foundations for Understanding AI",
+    type: "Course",
+    issuer: "IBM SkillsBuild",
+    year: "2026",
+    thumbSrc: "/images/certificates/ibm-ai-fundamentals.webp",
+    thumbWidth: 800,
+    thumbHeight: 618,
+    alt: "IBM SkillsBuild certificate for AI Fundamentals: Foundations for Understanding AI, issued to Mujibur Rahman A in August 2026",
+  },
+  {
+    id: "nsic-python-developer",
+    title: "Python Developer (Internship Training)",
+    type: "Certificate",
+    issuer: "NSIC, Technical Services Centre",
+    year: "2025",
+    thumbSrc: "/images/certificates/nsic-python-developer-thumb.webp",
+    thumbWidth: 800,
+    thumbHeight: 1160,
+    fullSrc: "/images/certificates/nsic-python-developer.webp",
+    fullWidth: 1000,
+    fullHeight: 1450,
+    alt: "NSIC certificate of internship training in Python Developer awarded to Mujibur Rahman A in 2025",
+  },
+  {
+    id: "scripting-spider-graphic-designing",
+    title: "Graphic Designing (Internship)",
+    type: "Certificate",
+    issuer: "Scripting Spider",
+    year: "2025",
+    thumbSrc: "/images/certificates/scripting-spider-graphic-designing-thumb.webp",
+    thumbWidth: 800,
+    thumbHeight: 566,
+    fullSrc: "/images/certificates/scripting-spider-graphic-designing.webp",
+    fullWidth: 1400,
+    fullHeight: 990,
+    alt: "Scripting Spider certificate of internship in Graphic Designing awarded to Mujibur Rahman A in 2025",
+  },
+  {
+    id: "nsic-front-end-development",
+    title: "Front-end Development",
+    type: "Certificate",
+    issuer: "NSIC",
+    year: "2025",
+  },
+  {
+    id: "scripting-spider-python-programming",
+    title: "Python Programming",
+    type: "Certificate",
+    issuer: "Scripting Spider",
+    year: "2025",
+  },
+  {
+    id: "aws-cloud-architecting",
+    title: "Cloud Architecting",
+    type: "Course",
+    issuer: "AWS",
+    year: "2026",
+  },
+  {
+    id: "ict-certificate",
+    title: "ICT Certificate",
+    type: "Certificate",
+    // TODO: add the issuer printed on the certificate.
+    issuer: null,
+    year: "2026",
+  },
 ];
 
 export const leadership = [
@@ -263,4 +376,10 @@ export const hero = {
   ctaProjects: "View Projects",
   ctaResume: "Download Resume",
   ctaContact: "Contact",
+  portrait: {
+    src: "/images/portrait-hero.webp",
+    alt: "Professional portrait of Mujibur Rahman A against a blue background",
+    width: 1000,
+    height: 1000,
+  },
 };
