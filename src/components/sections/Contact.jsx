@@ -56,7 +56,7 @@ function Contact() {
               </p>
               <a
                 href={`mailto:${profile.email}`}
-                className="mt-2 inline-block break-all font-display text-xl font-bold text-ink transition-colors hover:text-accent sm:text-2xl"
+                className="mt-2 inline-flex min-h-11 break-all font-display text-xl font-bold text-ink transition-colors hover:text-accent sm:text-2xl"
               >
                 {profile.email}
               </a>

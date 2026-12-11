@@ -15,9 +15,9 @@
 export const site = {
   name: "Mujibur Rahman A",
   brand: "MUJIX",
-  title: "Mujibur Rahman A | Frontend & React Developer — MUJIX",
+  title: "Mujibur Rahman A | Frontend and React Developer | MUJIX",
   description:
-    "Mujibur Rahman A (MUJIX) is a frontend and React developer from Tiruchirappalli, India, building accessible interfaces and Python automations.",
+    "Mujibur Rahman A (MUJIX) is a frontend and React developer in Tiruchirappalli, India. He builds accessible interfaces and writes Python for automation.",
   // TODO: set to the production URL after the first Vercel deploy.
   // While this is null, index.html intentionally omits the canonical URL
   // and og:url tags instead of inventing a domain.
@@ -30,7 +30,7 @@ export const profile = {
   location: "Tiruchirappalli, Tamil Nadu, India",
   roles: ["Frontend Developer", "React Developer", "Python Enthusiast"],
   valueStatement:
-    "I build fast, accessible React interfaces and use Python to automate the rest.",
+    "I build React interfaces and write Python scripts to automate data work.",
   availability: "Open to internships / entry-level roles",
   email: "amrmuji06@gmail.com",
   // Phone stays hidden unless you set show: true.
@@ -42,7 +42,7 @@ export const profile = {
   resume: {
     href: "/Mujibur-Rahman-A-Resume.pdf",
     downloadName: "Mujibur-Rahman-A-Resume.pdf",
-    ariaLabel: "Download Mujibur Rahman A's resume as a PDF",
+    ariaLabel: "Download resume as a PDF",
     // Set by vite.config.js at build time from public/*resume*.pdf.
     enabled: __RESUME_AVAILABLE__,
   },
@@ -59,27 +59,27 @@ export const nav = [
 ];
 
 export const sections = {
-  about: { eyebrow: "About", title: "A bit about me" },
-  skills: { eyebrow: "Skills", title: "What I work with" },
-  projects: { eyebrow: "Projects", title: "Selected work" },
-  experience: { eyebrow: "Experience", title: "Where I’ve worked" },
-  education: { eyebrow: "Education", title: "Education & certifications" },
-  leadership: { eyebrow: "Leadership", title: "Leadership & volunteering" },
+  about: { eyebrow: "About", title: "Who I am" },
+  skills: { eyebrow: "Skills", title: "Tools I use" },
+  projects: { eyebrow: "Projects", title: "Things I've built" },
+  experience: { eyebrow: "Experience", title: "Where I've worked" },
+  education: { eyebrow: "Education", title: "School and certificates" },
+  leadership: { eyebrow: "Leadership", title: "Clubs and volunteering" },
   contact: {
     eyebrow: "Contact",
-    title: "Let’s talk",
+    title: "Say hello",
     intro:
-      "I’m looking for internships and entry-level roles. The quickest way to reach me is email.",
+      "I'm looking for internships and entry-level roles. Email is the fastest way to reach me.",
   },
 };
 
 export const about = {
   summary:
-    "I’m a final-year Computer Science and Engineering student in Tiruchirappalli who enjoys turning interface ideas into fast, responsive React experiences. My internships taught me to build clean UI with HTML, CSS and JavaScript and to work with backend developers on web performance. I also use Python for data processing and automation, and I’m currently building an LLM agent that calls real Python functions for accurate results. I mentor juniors in JavaScript fundamentals and I’m looking for internships and entry-level roles.",
+    "I'm a final-year Computer Science student at M.A.M. College of Engineering and Technology in Tiruchirappalli. I learned front-end work at NSIC and Python at Scripting Spider. Outside coursework I build React projects. I also help juniors with JavaScript basics.",
   facts: [
     { label: "Location", value: "Tiruchirappalli, Tamil Nadu, India" },
     { label: "Education", value: "B.E. Computer Science and Engineering" },
-    { label: "Focus", value: "Frontend / React, with Python" },
+    { label: "Focus", value: "Frontend, React and Python" },
   ],
   photo: {
     src: "/images/about-outdoor.webp",
@@ -92,7 +92,7 @@ export const about = {
     alt: "Outdoor photograph of Mujibur Rahman A",
     width: 800,
     height: 1067,
-    caption: "A moment away from the keyboard.",
+    caption: "Taken outdoors, away from the screen.",
   },
 };
 
@@ -128,15 +128,15 @@ export const projects = [
     id: "ecommerce",
     title: "E-Commerce Website",
     pitch:
-      "A responsive storefront covering the full shopping flow, from search to payment.",
+      "A responsive storefront with search, wishlist, cart, checkout and payment.",
     period: null,
     status: null,
     // TODO: confirm the tech stack used for this project, then list it here.
     tech: [],
     highlights: [
-      "Product search and filtering, wishlist, cart and order management in one responsive storefront.",
-      "User authentication and database integration behind the shopping flow.",
-      "Online payment support, wrapped in a deliberate black-and-white visual theme.",
+      "Search and filter products, then save them to a wishlist.",
+      "Sign in, manage a cart and place orders against a database.",
+      "Pay online through a checkout with a black-and-white theme.",
     ],
     links: {
       // TODO: add repo URL (or leave null to hide the button)
@@ -151,14 +151,14 @@ export const projects = [
     id: "llm-agent",
     title: "Autonomous LLM Tool-Calling Agent",
     pitch:
-      "An agent that turns natural-language requests into real Python function calls for exact results.",
-    period: "April 2026 – present",
+      "An agent that reads a request and calls real Python functions for exact results.",
+    period: "April 2026 to present",
     status: "Self-initiated",
     tech: ["Python", "LangChain", "OpenAI API", "Pydantic"],
     highlights: [
-      "Understands natural-language input and detects the user’s intent.",
-      "Extracts structured data from the request and passes it to Python functions.",
-      "Runs code for accurate calculations instead of relying on AI-generated text alone.",
+      "Detect intent from natural-language input.",
+      "Extract structured data and pass it to Python functions.",
+      "Run code for calculations instead of guessing the answer.",
     ],
     links: {
       // TODO: add repo URL (or leave null to hide the button)
@@ -172,14 +172,14 @@ export const projects = [
     id: "portfolio",
     title: "MUJIX Portfolio",
     pitch:
-      "This site: a fast, accessible, single-page portfolio with a light and dark theme.",
+      "This site: a single-page portfolio built with React, Vite and Tailwind CSS.",
     period: null,
     status: null,
     tech: ["React 19", "Vite", "Tailwind CSS"],
     highlights: [
-      "Frontend-only static site with all content in one editable data file.",
-      "Accessible by design: semantic landmarks, keyboard navigation and reduced-motion support.",
-      "Light and dark themes that follow the system setting and remember your choice.",
+      "Store all section content in one editable data file.",
+      "Support keyboard navigation, semantic landmarks and reduced motion.",
+      "Switch themes and remember the choice between visits.",
     ],
     links: {
       // Assumes the GitHub repo is public at this address.
@@ -200,8 +200,8 @@ export const experience = [
     org: "Scripting Spider Pvt. Ltd.",
     period: "Jun 2026 – Jul 2026",
     bullets: [
-      "Wrote Python scripts that automated data-processing tasks.",
-      "Helped debug and test internal tools.",
+      "Wrote Python scripts to automate data-processing tasks.",
+      "Tested and debugged internal tools with the team.",
     ],
   },
   {
@@ -211,8 +211,8 @@ export const experience = [
     org: "NSIC",
     period: "Feb 2025 – Mar 2025",
     bullets: [
-      "Built and maintained responsive user interfaces with HTML, CSS and JavaScript.",
-      "Worked with backend developers to improve web performance.",
+      "Built responsive interfaces with HTML, CSS and JavaScript.",
+      "Worked with backend developers to improve page performance.",
     ],
   },
   // TODO: add any further internships here (company, role, period, 1-2 bullets).
@@ -225,7 +225,7 @@ export const experience = [
     // TODO: add period if you want it shown
     period: null,
     bullets: [
-      "Appreciated by the CSE Department for web development contributions.",
+      "Received department recognition for web development work.",
       "Mentored juniors in JavaScript fundamentals.",
     ],
   },
@@ -365,8 +365,8 @@ export const leadership = [
 
 export const contact = {
   copyLabel: "Copy email",
-  copiedMessage: "Email copied to clipboard",
-  mailtoLabel: "Send an email",
+  copiedMessage: "Email copied",
+  mailtoLabel: "Email me",
 };
 
 export const footer = {
@@ -375,8 +375,8 @@ export const footer = {
 };
 
 export const hero = {
-  ctaProjects: "View Projects",
-  ctaResume: "Download Resume",
+  ctaProjects: "View projects",
+  ctaResume: "Download resume",
   ctaContact: "Contact",
   portrait: {
     src: "/images/portrait-hero.webp",

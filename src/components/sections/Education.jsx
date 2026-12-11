@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Award, GraduationCap, Maximize2, X } from "lucide-react";
 import { credentials, education, sections } from "../../data/portfolio";
 import Reveal from "../ui/Reveal";
@@ -51,15 +51,35 @@ function Education() {
   const [activeId, setActiveId] = useState(null);
   const closeButtonRef = useRef(null);
   const triggerRef = useRef(null);
+  const overlayRef = useRef(null);
+  const closeTimerRef = useRef(null);
 
   const activeCredential =
     credentials.find((item) => item.id === activeId && item.thumbSrc) ?? null;
+
+  const closeCertificate = useCallback(() => {
+    const overlay = overlayRef.current;
+    if (!overlay) {
+      setActiveId(null);
+      return;
+    }
+
+    overlay.classList.add("is-closing");
+    const reduceMotion = window.matchMedia?.(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+    closeTimerRef.current = window.setTimeout(
+      () => setActiveId(null),
+      reduceMotion ? 0 : 180,
+    );
+  }, []);
 
   useEffect(() => {
     if (!activeId) return undefined;
 
     const handleKeyDown = (event) => {
-      if (event.key === "Escape") setActiveId(null);
+      if (event.key === "Escape") closeCertificate();
     };
 
     document.addEventListener("keydown", handleKeyDown);
@@ -70,9 +90,10 @@ function Education() {
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
       document.body.style.overflow = previousOverflow;
+      if (closeTimerRef.current) window.clearTimeout(closeTimerRef.current);
       triggerRef.current?.focus?.();
     };
-  }, [activeId]);
+  }, [activeId, closeCertificate]);
 
   const openCertificate = (event, id) => {
     triggerRef.current = event.currentTarget;
@@ -132,20 +153,20 @@ function Education() {
 
               return (
                 <li key={credential.id} className="flex">
-                  <Reveal delay={index * 0.05} className="flex w-full">
+                  <Reveal direction="up" index={index} className="flex w-full">
                     {hasScan ? (
                       <button
                         type="button"
                         onClick={(event) =>
                           openCertificate(event, credential.id)
                         }
-                        aria-label={`View certificate: ${credential.title}`}
+                        aria-haspopup="dialog"
                         className="group flex w-full flex-col overflow-hidden rounded-lg border border-line bg-surface text-left transition-colors hover:border-accent/50"
                       >
                         <span className="block aspect-[4/3] w-full overflow-hidden border-b border-line bg-canvas p-3">
                           <img
                             src={credential.thumbSrc}
-                            alt={credential.alt}
+                            alt=""
                             width={credential.thumbWidth}
                             height={credential.thumbHeight}
                             loading="lazy"
@@ -170,15 +191,16 @@ function Education() {
 
       {activeCredential && (
         <div
-          className="fixed inset-0 z-[60] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+          ref={overlayRef}
+          className="lightbox-backdrop fixed inset-0 z-[60] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
           role="dialog"
           aria-modal="true"
           aria-labelledby="certificate-dialog-title"
           onClick={(event) => {
-            if (event.target === event.currentTarget) setActiveId(null);
+            if (event.target === event.currentTarget) closeCertificate();
           }}
         >
-          <div className="flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-lg border border-line bg-surface shadow-pop">
+          <div className="lightbox-panel flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-lg border border-line bg-surface shadow-pop">
             <div className="flex items-start justify-between gap-4 border-b border-line px-5 py-4">
               <div>
                 <h3
@@ -198,9 +220,9 @@ function Education() {
               <button
                 ref={closeButtonRef}
                 type="button"
-                onClick={() => setActiveId(null)}
+                onClick={closeCertificate}
                 aria-label="Close certificate"
-                className="inline-flex size-9 shrink-0 items-center justify-center rounded-md border border-line text-ink transition-colors hover:border-accent hover:text-accent"
+                className="inline-flex size-11 shrink-0 items-center justify-center rounded-md border border-line text-ink transition-colors hover:border-accent hover:text-accent"
               >
                 <X size={18} aria-hidden="true" />
               </button>

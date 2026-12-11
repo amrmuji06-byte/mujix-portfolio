@@ -16,8 +16,8 @@ function About() {
     <Section id="about" eyebrow={eyebrow} title={title}>
       <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
         <div className="lg:col-span-7">
-          <Reveal>
-            <p className="text-base leading-relaxed text-muted sm:text-lg">
+          <Reveal direction="left">
+            <p className="text-base leading-relaxed text-muted text-pretty sm:text-lg">
               {about.summary}
             </p>
           </Reveal>
@@ -28,7 +28,8 @@ function About() {
               return (
                 <li key={fact.label} className="flex">
                   <Reveal
-                    delay={index * 0.06}
+                    direction="up"
+                    index={index}
                     className="flex w-full items-start gap-4 rounded-lg border border-line bg-surface p-5 transition-colors hover:border-accent/50"
                   >
                     <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-md border border-line bg-canvas text-accent">
@@ -50,7 +51,7 @@ function About() {
         </div>
 
         {about.photo?.src && (
-          <Reveal delay={0.1} className="lg:col-span-5">
+          <Reveal direction="right" className="lg:col-span-5">
             <figure>
               <img
                 src={about.photo.src}
@@ -67,7 +68,7 @@ function About() {
       </div>
 
       {about.gallery?.src && (
-        <Reveal className="mt-12">
+        <Reveal direction="scale" className="mt-12">
           <div className="grid items-center gap-6 rounded-lg border border-line bg-surface p-4 sm:grid-cols-[minmax(0,16rem)_1fr] sm:p-6">
             <img
               src={about.gallery.src}
@@ -80,7 +81,7 @@ function About() {
             />
             <div>
               <h3 className="font-display text-lg font-bold text-ink">Gallery</h3>
-              <p className="mt-2 text-muted">{about.gallery.caption}</p>
+              <p className="mt-2 text-muted text-pretty">{about.gallery.caption}</p>
             </div>
           </div>
         </Reveal>

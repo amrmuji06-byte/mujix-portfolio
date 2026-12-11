@@ -15,7 +15,7 @@ function Footer() {
         </div>
         <a
           href="#home"
-          className="inline-flex items-center gap-2 self-start rounded-md border border-line px-4 py-2 font-medium text-ink transition-colors hover:border-accent hover:text-accent sm:self-auto"
+          className="inline-flex min-h-11 items-center gap-2 self-start rounded-md border border-line px-4 py-2 font-medium text-ink transition-colors hover:border-accent hover:text-accent sm:self-auto"
         >
           <ArrowUp size={16} aria-hidden="true" />
           Back to top

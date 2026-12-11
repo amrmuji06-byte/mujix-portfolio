@@ -13,6 +13,10 @@
   --muted: #55524c;
   --accent: #c2410c;
   --accent-contrast: #ffffff;
+
+  /* Motion tokens (see the motion system block below). */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 }
 
 :root[data-theme="dark"] {
@@ -81,6 +85,13 @@
   html {
     scroll-padding-top: 5rem; /* clears the sticky nav */
     -webkit-text-size-adjust: 100%;
+    /* Keep the layout steady while the splash locks scrolling. */
+    scrollbar-gutter: stable;
+  }
+
+  /* Transforms in the reveal system must never create a sideways scrollbar. */
+  main {
+    overflow-x: clip;
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -113,14 +124,559 @@
   }
 }
 
-/* ---------- Reduced motion: no animation, content always visible ---------- */
+/* ==========================================================================
+   MOTION SYSTEM
+   Everything below animates transform/opacity only. Hidden states are gated
+   behind `.js-enabled` (set by an inline script in index.html), so content is
+   visible when scripts fail. Reduced motion switches every effect off.
+   ========================================================================== */
+
+/* ---------- Scroll reveal ---------- */
+.js-enabled [data-reveal] {
+  opacity: 0;
+  transition:
+    opacity 650ms var(--ease-out),
+    transform 650ms var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+
+/* Visible only while its own transition runs (keeps layers temporary). */
+.js-enabled [data-reveal].is-revealing {
+  will-change: transform, opacity;
+}
+
+.js-enabled [data-reveal="up"] {
+  transform: translateY(32px);
+}
+.js-enabled [data-reveal="down"] {
+  transform: translateY(-32px);
+}
+.js-enabled [data-reveal="left"] {
+  transform: translateX(-48px);
+}
+.js-enabled [data-reveal="right"] {
+  transform: translateX(48px);
+}
+.js-enabled [data-reveal="scale"] {
+  transform: scale(0.92);
+}
+.js-enabled [data-reveal="rotate"] {
+  transform: translateY(16px) rotateZ(-3deg);
+}
+.js-enabled [data-reveal="flip-x"] {
+  transform: perspective(1000px) rotateX(-12deg);
+}
+.js-enabled [data-reveal="flip-y"] {
+  transform: perspective(1000px) rotateY(14deg);
+}
+/* Portrait: enters from the right with a slight Y-axis turn. */
+.js-enabled [data-reveal="flip-right"] {
+  transform: perspective(1000px) translateX(48px) rotateY(12deg);
+}
+.js-enabled [data-reveal="tilt-z"] {
+  transform: perspective(1000px) translateZ(-80px) scale(0.96);
+}
+
+.js-enabled [data-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+/* Safety net: if the observer never runs, show everything after 3s. */
+html.reveal-failsafe [data-reveal],
+html.reveal-failsafe .hero-word {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+/* ---------- Splash ---------- */
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  transform: translateY(0);
+}
+
+.splash.is-exiting {
+  transform: translateY(-100%);
+  transition: transform 380ms var(--ease-in-out);
+  will-change: transform;
+}
+
+.splash-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.75rem;
+  transition: opacity 200ms linear;
+}
+
+.splash.is-exiting .splash-inner {
+  opacity: 0;
+}
+
+.splash-word {
+  display: flex;
+  overflow: hidden;
+  padding-block: 0.06em;
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 12vw, 8rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.splash-letter {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(110%);
+  animation: splash-letter 620ms var(--ease-out) forwards;
+  animation-delay: calc(60ms + var(--i, 0) * 70ms);
+  will-change: transform, opacity;
+}
+
+.splash-letter:last-child {
+  color: var(--accent);
+}
+
+.splash-line {
+  width: min(16rem, 60vw);
+  height: 2px;
+  overflow: hidden;
+  background: var(--line);
+}
+
+.splash-line span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  animation: splash-line 900ms var(--ease-in-out) 200ms forwards;
+}
+
+@keyframes splash-letter {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes splash-line {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* The page cannot scroll while the overlay is up. */
+html.splash-lock {
+  overflow: hidden;
+}
+
+/* ---------- Hero entrance (starts as the splash leaves) ---------- */
+.hero-word-mask {
+  display: inline-block;
+  overflow: hidden;
+  padding-block: 0.06em;
+  margin-block: -0.06em;
+  vertical-align: bottom;
+}
+
+.hero-word {
+  display: inline-block;
+}
+
+.js-enabled .hero-word {
+  opacity: 0;
+  transform: translateY(110%);
+}
+
+.hero[data-ready="true"] .hero-word {
+  animation: hero-word-rise 700ms var(--ease-out) forwards;
+  animation-delay: calc(var(--i, 0) * 90ms);
+  will-change: transform, opacity;
+}
+
+@keyframes hero-word-rise {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Role line: a vertical flip on each rotation, only after its reveal. */
+.role-line .role-word {
+  display: inline-block;
+}
+
+.js-enabled .role-line:not(.is-revealed) .role-word {
+  opacity: 0;
+}
+
+.role-line.is-revealed .role-word {
+  animation: role-flip 550ms var(--ease-out) both;
+}
+
+@keyframes role-flip {
+  from {
+    opacity: 0;
+    transform: perspective(600px) rotateX(-80deg);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(600px) rotateX(0deg);
+  }
+}
+
+/* ---------- Section heading underline ---------- */
+.section-underline {
+  display: block;
+  width: 3rem;
+  height: 2px;
+  margin-top: 1rem;
+  background: var(--accent);
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+.js-enabled [data-reveal] .section-underline {
+  transform: scaleX(0);
+  transition: transform 600ms var(--ease-out) 150ms;
+}
+
+.js-enabled [data-reveal].is-revealed .section-underline {
+  transform: scaleX(1);
+}
+
+/* ---------- Skill chips ---------- */
+.js-enabled [data-reveal] [data-skill-chip] {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 500ms var(--ease-out),
+    transform 500ms var(--ease-out);
+  transition-delay: calc(120ms + var(--i, 0) * 70ms);
+}
+
+.js-enabled [data-reveal].is-revealed [data-skill-chip] {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Ambient loops (two only) ---------- */
+.hero-float {
+  animation: ambient-float 6s var(--ease-in-out) infinite;
+}
+
+.status-dot {
+  animation: ambient-pulse 2800ms var(--ease-in-out) infinite;
+}
+
+/* Paused until the element is on-screen and the tab is visible. */
+[data-ambient] {
+  animation-play-state: paused;
+}
+
+[data-ambient].is-ambient-visible {
+  animation-play-state: running;
+  will-change: transform, opacity;
+}
+
+html.tab-hidden [data-ambient] {
+  animation-play-state: paused !important;
+  will-change: auto;
+}
+
+@keyframes ambient-float {
+  0%,
+  100% {
+    transform: translateY(-6px);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+@keyframes ambient-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  50% {
+    transform: scale(1.35);
+    opacity: 1;
+  }
+}
+
+/* ---------- Experience timeline ---------- */
+/* The wrapper keeps its full-size box so the observer has area to watch; only
+   the inner line is scaled. */
+.timeline-track {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 1px;
+}
+
+.timeline-line {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--line);
+  transform: scaleY(1);
+  transform-origin: top center;
+}
+
+.js-enabled .timeline-line {
+  transform: scaleY(0);
+  transition: transform 800ms var(--ease-in-out);
+}
+
+.js-enabled [data-line].is-revealed .timeline-line {
+  transform: scaleY(1);
+}
+
+/* ---------- Card lift (non-tilting cards) ---------- */
+.card-lift {
+  transition:
+    transform 200ms var(--ease-out),
+    border-color 200ms linear;
+}
+
+.card-lift:hover {
+  transform: translateY(-3px);
+}
+
+/* ---------- Project tilt ---------- */
+.tilt-wrap {
+  position: relative;
+  display: flex;
+  width: 100%;
+}
+
+.tilt-shadow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 24px 50px -24px rgb(0 0 0 / 0.45);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 250ms var(--ease-out);
+}
+
+.tilt-wrap:hover .tilt-shadow,
+.tilt-wrap:focus-within .tilt-shadow {
+  opacity: 1;
+}
+
+.tilt-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 300ms var(--ease-out);
+}
+
+.tilt-card.is-tilting {
+  transition-duration: 80ms;
+  will-change: transform;
+}
+
+/* ---------- Certificate lightbox ---------- */
+.lightbox-backdrop {
+  animation: lightbox-fade-in 200ms var(--ease-out) both;
+}
+
+.lightbox-panel {
+  animation: lightbox-panel-in 240ms var(--ease-out) both;
+}
+
+.lightbox-backdrop.is-closing {
+  animation: lightbox-fade-out 180ms var(--ease-out) both;
+}
+
+.lightbox-backdrop.is-closing .lightbox-panel {
+  animation: lightbox-panel-out 180ms var(--ease-in-out) both;
+}
+
+@keyframes lightbox-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes lightbox-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes lightbox-panel-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes lightbox-panel-out {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+/* ---------- Scroll progress ---------- */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 70;
+  width: 100%;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(var(--scroll-progress, 0));
+  transform-origin: left center;
+  pointer-events: none;
+}
+
+/* ---------- Nav active indicator ---------- */
+.nav-indicator {
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 18px;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--accent);
+  opacity: 0;
+  transform: translateX(0);
+  transition:
+    transform 350ms var(--ease-out),
+    opacity 200ms linear;
+  pointer-events: none;
+}
+
+.nav-indicator[data-visible="true"] {
+  opacity: 1;
+}
+
+/* Header shadow fades in on a pseudo-element so only opacity animates. */
+.site-header::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: -1px;
+  height: 1px;
+  box-shadow: 0 10px 26px -12px rgb(0 0 0 / 0.35);
+  opacity: 0;
+  transition: opacity 250ms linear;
+  pointer-events: none;
+}
+
+.site-header[data-scrolled="true"]::after {
+  opacity: 1;
+}
+
+/* ---------- Reduced motion: everything visible, nothing moves ---------- */
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+  .splash {
+    display: none !important;
+  }
+
+  .js-enabled [data-reveal],
+  .js-enabled [data-reveal].is-revealed {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .js-enabled .hero-word {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+
+  .js-enabled .role-line:not(.is-revealed) .role-word,
+  .role-line .role-word {
+    opacity: 1 !important;
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .js-enabled [data-reveal] .section-underline,
+  .js-enabled [data-reveal].is-revealed .section-underline {
+    transform: scaleX(1) !important;
+    transition: none !important;
+  }
+
+  .js-enabled [data-reveal] [data-skill-chip],
+  .js-enabled [data-reveal].is-revealed [data-skill-chip] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .js-enabled .timeline-line,
+  .js-enabled [data-line].is-revealed .timeline-line {
+    transform: scaleY(1) !important;
+    transition: none !important;
+  }
+
+  .hero-float,
+  .status-dot {
+    animation: none !important;
+  }
+
+  .tilt-card,
+  .tilt-card.is-tilting {
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .tilt-shadow {
+    transition: none !important;
+  }
+
+  .card-lift:hover {
+    transform: none !important;
+  }
+
+  .lightbox-backdrop,
+  .lightbox-panel,
+  .lightbox-backdrop.is-closing,
+  .lightbox-backdrop.is-closing .lightbox-panel {
+    animation: none !important;
+  }
+
+  .nav-indicator {
+    transition: none !important;
+  }
+
+  .site-header::after {
+    transition: none !important;
   }
 }

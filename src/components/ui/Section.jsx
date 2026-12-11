@@ -18,11 +18,16 @@ function Section({ id, eyebrow, title, intro, children }) {
         </p>
         <h2
           id={headingId}
-          className="mt-3 font-display text-title font-bold"
+          className="mt-3 font-display text-title font-bold text-balance"
         >
           {title}
         </h2>
-        {intro && <p className="mt-4 max-w-2xl text-lg text-muted">{intro}</p>}
+        <span aria-hidden="true" className="section-underline" />
+        {intro && (
+          <p className="mt-4 max-w-2xl text-lg text-muted text-pretty">
+            {intro}
+          </p>
+        )}
       </Reveal>
 
       <div className="mt-10 sm:mt-12">{children}</div>

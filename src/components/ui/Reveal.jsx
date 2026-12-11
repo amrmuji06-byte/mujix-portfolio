@@ -1,25 +1,30 @@
-import { motion, useReducedMotion } from "framer-motion";
-
 /**
- * Subtle scroll-triggered entrance animation that respects reduced-motion preferences.
+ * Declarative wrapper for the shared reveal system in index.css.
+ *
+ * `direction` maps to `data-reveal`; `index` drives the stagger through the
+ * `--i` custom property (capped so the longest delay stays at 490ms).
+ * Renders a plain element, so it adds no layout of its own.
  */
-function Reveal({ children, delay = 0, className = "" }) {
-  const reduceMotion = useReducedMotion();
-
-  if (reduceMotion) {
-    return <div className={className}>{children}</div>;
-  }
+function Reveal({
+  as: Tag = "div",
+  direction = "up",
+  index = 0,
+  className = "",
+  style,
+  children,
+  ...props
+}) {
+  const stagger = Math.min(Math.max(index, 0), 7);
 
   return (
-    <motion.div
+    <Tag
+      data-reveal={direction}
       className={className}
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.05 }}
-      transition={{ duration: 0.45, delay, ease: "easeOut" }}
+      style={{ "--i": stagger, ...style }}
+      {...props}
     >
       {children}
-    </motion.div>
+    </Tag>
   );
 }
 

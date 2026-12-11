@@ -1,14 +1,13 @@
-import { motion, useReducedMotion } from "framer-motion";
 import { ExternalLink } from "lucide-react";
 import { projects, sections } from "../../data/portfolio";
 import { GitHubIcon } from "../ui/BrandIcons";
 import Button from "../ui/Button";
 import Reveal from "../ui/Reveal";
 import Section from "../ui/Section";
+import TiltCard from "../ui/TiltCard";
 
 function Projects() {
   const { eyebrow, title } = sections.projects;
-  const reduceMotion = useReducedMotion();
 
   return (
     <Section id="projects" eyebrow={eyebrow} title={title}>
@@ -21,12 +20,13 @@ function Projects() {
           const numberLabel = String(index + 1).padStart(2, "0");
 
           return (
-            <Reveal key={project.id} delay={index * 0.07} className="flex">
-              <motion.article
-                whileHover={reduceMotion ? undefined : { y: -4 }}
-                transition={{ duration: 0.2, ease: "easeOut" }}
-                className="flex w-full flex-col overflow-hidden rounded-lg border border-line bg-surface transition-colors hover:border-accent/50"
-              >
+            <Reveal
+              key={project.id}
+              direction={index % 2 === 0 ? "left" : "right"}
+              index={index}
+              className="flex"
+            >
+              <TiltCard className="flex w-full flex-col overflow-hidden rounded-lg border border-line bg-surface hover:border-accent/50">
                 {project.visual?.src ? (
                   <div className="aspect-video w-full overflow-hidden border-b border-line bg-canvas">
                     <img
@@ -56,10 +56,10 @@ function Projects() {
                 )}
 
                 <div className="flex flex-1 flex-col p-6">
-                  <h3 className="font-display text-xl font-bold text-ink">
+                  <h3 className="font-display text-xl font-bold text-ink text-balance">
                     {project.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted">
+                  <p className="mt-2 text-sm leading-relaxed text-muted text-pretty">
                     {project.pitch}
                   </p>
 
@@ -124,7 +124,7 @@ function Projects() {
                     </div>
                   )}
                 </div>
-              </motion.article>
+              </TiltCard>
             </Reveal>
           );
         })}

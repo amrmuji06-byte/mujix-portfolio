@@ -8,7 +8,7 @@ function ThemeToggle({ theme, onToggle }) {
       type="button"
       onClick={onToggle}
       aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
-      className="inline-flex size-10 items-center justify-center rounded-md border border-line text-ink transition-colors hover:border-accent hover:text-accent"
+      className="inline-flex size-11 items-center justify-center rounded-md border border-line text-ink transition-colors hover:border-accent hover:text-accent"
     >
       {isDark ? (
         <Sun size={18} aria-hidden="true" />

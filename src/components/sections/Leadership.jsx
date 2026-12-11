@@ -1,4 +1,3 @@
-import { motion, useReducedMotion } from "framer-motion";
 import { Leaf, Lightbulb, Users } from "lucide-react";
 import { leadership, sections } from "../../data/portfolio";
 import Reveal from "../ui/Reveal";
@@ -12,7 +11,6 @@ const leadershipIcons = {
 
 function Leadership() {
   const { eyebrow, title } = sections.leadership;
-  const reduceMotion = useReducedMotion();
 
   return (
     <Section id="leadership" eyebrow={eyebrow} title={title}>
@@ -21,17 +19,18 @@ function Leadership() {
           const Icon = leadershipIcons[item.id] || Users;
 
           return (
-            <Reveal key={item.id} delay={index * 0.06} className="flex">
-              <motion.article
-                whileHover={reduceMotion ? undefined : { y: -3 }}
-                transition={{ duration: 0.2, ease: "easeOut" }}
-                className="flex w-full flex-col rounded-lg border border-line bg-surface p-6 transition-colors hover:border-accent/50"
-              >
+            <Reveal
+              key={item.id}
+              direction="up"
+              index={index}
+              className="flex"
+            >
+              <article className="card-lift flex w-full flex-col rounded-lg border border-line bg-surface p-6 hover:border-accent/50">
                 <span className="inline-flex size-10 items-center justify-center rounded-md border border-line bg-canvas text-accent">
                   <Icon size={18} aria-hidden="true" />
                 </span>
 
-                <h3 className="mt-4 font-display text-lg font-bold text-ink">
+                <h3 className="mt-4 font-display text-lg font-bold text-ink text-balance">
                   {item.title}
                 </h3>
 
@@ -44,7 +43,7 @@ function Leadership() {
                 {item.org && (
                   <p className="mt-1 text-sm text-muted">{item.org}</p>
                 )}
-              </motion.article>
+              </article>
             </Reveal>
           );
         })}

@@ -1,4 +1,3 @@
-import { motion, useReducedMotion } from "framer-motion";
 import { Cloud, Code2, Layout, Wrench } from "lucide-react";
 import { sections, skills } from "../../data/portfolio";
 import Reveal from "../ui/Reveal";
@@ -13,7 +12,6 @@ const categoryIcons = {
 
 function Skills() {
   const { eyebrow, title } = sections.skills;
-  const reduceMotion = useReducedMotion();
 
   return (
     <Section id="skills" eyebrow={eyebrow} title={title}>
@@ -21,12 +19,8 @@ function Skills() {
         {skills.map((group, index) => {
           const Icon = categoryIcons[group.id] || Code2;
           return (
-            <Reveal key={group.id} delay={index * 0.06}>
-              <motion.article
-                whileHover={reduceMotion ? undefined : { y: -3 }}
-                transition={{ duration: 0.2, ease: "easeOut" }}
-                className="flex h-full flex-col rounded-lg border border-line bg-surface p-6 transition-colors hover:border-accent/50"
-              >
+            <Reveal key={group.id} direction="up" index={index}>
+              <article className="card-lift flex h-full flex-col rounded-lg border border-line bg-surface p-6 hover:border-accent/50">
                 <div className="flex items-center gap-3">
                   <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-md border border-line bg-canvas text-accent">
                     <Icon size={18} aria-hidden="true" />
@@ -37,16 +31,18 @@ function Skills() {
                 </div>
 
                 <ul className="mt-5 flex flex-wrap gap-2">
-                  {group.items.map((item) => (
+                  {group.items.map((item, chipIndex) => (
                     <li
                       key={item}
+                      data-skill-chip
+                      style={{ "--i": chipIndex }}
                       className="rounded-sm border border-line bg-canvas px-3 py-1.5 text-sm font-medium text-ink"
                     >
                       {item}
                     </li>
                   ))}
                 </ul>
-              </motion.article>
+              </article>
             </Reveal>
           );
         })}
