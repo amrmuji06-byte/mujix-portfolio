@@ -50,8 +50,8 @@ one render as text-only cards. Titles, issuers and years are transcribed from
 the actual documents — never guessed. NSIC is spelled the same everywhere.
 
 Certificate scans can contain personal data such as names, verification codes,
-certificate IDs and QR codes. Blur or crop anything you do not want public before
-deploying, and regenerate both the `*-thumb.webp` and full-size file.
+certificate IDs and QR codes. Blur, crop or mask anything you do not want public
+before deploying, and regenerate both the `*-thumb.webp` and full-size file.
 
 
 Regenerate the social preview and raster icons after changing the brand:

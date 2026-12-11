@@ -1,5 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Award, GraduationCap, Maximize2, X } from "lucide-react";
+import {
+  ArrowUpRight,
+  Award,
+  GraduationCap,
+  Maximize2,
+  X,
+} from "lucide-react";
 import { credentials, education, sections } from "../../data/portfolio";
 import Reveal from "../ui/Reveal";
 import Section from "../ui/Section";
@@ -18,21 +24,39 @@ function CredentialBody({ credential, hasScan }) {
         <span className="font-display text-base font-bold text-ink">
           {credential.title}
         </span>
+        {credential.badge && (
+          <span className="ml-auto shrink-0">
+            <img
+              src={credential.badge.src}
+              alt={credential.badge.alt}
+              width={credential.badge.width}
+              height={credential.badge.height}
+              loading="lazy"
+              decoding="async"
+              className="h-12 w-12 rounded-md bg-white object-contain p-1 ring-1 ring-line"
+            />
+          </span>
+        )}
       </span>
 
       <span className="mt-auto pt-4">
         <span className="flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3 text-sm">
-          <span className="text-muted">
-            {credential.issuer ?? "Issuer not listed"}
-          </span>
+          <span className="text-muted">{credential.issuer}</span>
           {credential.year && (
             <span className="font-medium text-ink">{credential.year}</span>
           )}
         </span>
 
         <span className="mt-3 flex flex-wrap items-center justify-between gap-2">
-          <span className="rounded-sm border border-line bg-canvas px-2 py-0.5 text-xs font-medium text-muted">
-            {credential.type}
+          <span className="flex flex-wrap items-center gap-2">
+            <span className="rounded-sm border border-line bg-canvas px-2 py-0.5 text-xs font-medium text-muted">
+              {credential.type}
+            </span>
+            {(credential.details || credential.date) && (
+              <span className="text-xs text-muted">
+                {credential.details ?? credential.date}
+              </span>
+            )}
           </span>
           {hasScan && (
             <span className="inline-flex items-center gap-1.5 text-xs font-medium text-accent">
@@ -42,6 +66,23 @@ function CredentialBody({ credential, hasScan }) {
           )}
         </span>
       </span>
+    </span>
+  );
+}
+
+/** Shared thumbnail so scanned cards keep identical framing and loading. */
+function CredentialThumb({ credential }) {
+  return (
+    <span className="block aspect-[4/3] w-full overflow-hidden border-b border-line bg-canvas p-3">
+      <img
+        src={credential.thumbSrc}
+        alt=""
+        width={credential.thumbWidth}
+        height={credential.thumbHeight}
+        loading="lazy"
+        decoding="async"
+        className="h-full w-full object-contain object-top"
+      />
     </span>
   );
 }
@@ -147,35 +188,55 @@ function Education() {
             </p>
           </Reveal>
 
-          <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-4 flex flex-wrap justify-center gap-4">
             {credentials.map((credential, index) => {
               const hasScan = Boolean(credential.thumbSrc);
 
               return (
-                <li key={credential.id} className="flex">
+                <li
+                  key={credential.id}
+                  className="flex w-full sm:w-[calc((100%_-_1rem)/2)] lg:w-[calc((100%_-_2rem)/3)]"
+                >
                   <Reveal direction="up" index={index} className="flex w-full">
                     {hasScan ? (
-                      <button
-                        type="button"
-                        onClick={(event) =>
-                          openCertificate(event, credential.id)
-                        }
-                        aria-haspopup="dialog"
-                        className="group flex w-full flex-col overflow-hidden rounded-lg border border-line bg-surface text-left transition-colors hover:border-accent/50"
-                      >
-                        <span className="block aspect-[4/3] w-full overflow-hidden border-b border-line bg-canvas p-3">
-                          <img
-                            src={credential.thumbSrc}
-                            alt=""
-                            width={credential.thumbWidth}
-                            height={credential.thumbHeight}
-                            loading="lazy"
-                            decoding="async"
-                            className="h-full w-full object-contain"
-                          />
-                        </span>
-                        <CredentialBody credential={credential} hasScan />
-                      </button>
+                      credential.link ? (
+                        <div className="group flex w-full flex-col overflow-hidden rounded-lg border border-line bg-surface transition-colors hover:border-accent/50">
+                          <button
+                            type="button"
+                            onClick={(event) =>
+                              openCertificate(event, credential.id)
+                            }
+                            aria-haspopup="dialog"
+                            className="flex w-full flex-1 flex-col text-left"
+                          >
+                            <CredentialThumb credential={credential} />
+                            <CredentialBody credential={credential} hasScan />
+                          </button>
+                          <div className="border-t border-line px-5 py-2">
+                            <a
+                              href={credential.link.href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-accent transition-colors hover:text-ink"
+                            >
+                              {credential.link.label}
+                              <ArrowUpRight size={14} aria-hidden="true" />
+                            </a>
+                          </div>
+                        </div>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={(event) =>
+                            openCertificate(event, credential.id)
+                          }
+                          aria-haspopup="dialog"
+                          className="group flex w-full flex-col overflow-hidden rounded-lg border border-line bg-surface text-left transition-colors hover:border-accent/50"
+                        >
+                          <CredentialThumb credential={credential} />
+                          <CredentialBody credential={credential} hasScan />
+                        </button>
+                      )
                     ) : (
                       <article className="flex w-full flex-col rounded-lg border border-line bg-surface transition-colors hover:border-accent/50">
                         <CredentialBody credential={credential} hasScan={false} />
@@ -210,10 +271,15 @@ function Education() {
                   {activeCredential.title}
                 </h3>
                 <p className="mt-1 text-sm text-muted">
-                  {activeCredential.type} ·{" "}
-                  {activeCredential.issuer ?? "Issuer not listed"}
+                  {activeCredential.type} · {activeCredential.issuer}
                   {activeCredential.year
                     ? ` · ${activeCredential.year}`
+                    : ""}
+                  {activeCredential.details
+                    ? ` · ${activeCredential.details}`
+                    : ""}
+                  {activeCredential.date
+                    ? ` · ${activeCredential.date}`
                     : ""}
                 </p>
               </div>
