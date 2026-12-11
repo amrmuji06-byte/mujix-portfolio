@@ -1,3 +1,4 @@
+/* global __RESUME_AVAILABLE__ */
 // Single source of truth for all site content.
 // Edit text here; components only render it.
 //
@@ -41,8 +42,9 @@ export const profile = {
   resume: {
     href: "/Mujibur-Rahman-A-Resume.pdf",
     downloadName: "Mujibur-Rahman-A-Resume.pdf",
-    // TODO: set to true after adding the PDF to /public.
-    enabled: false,
+    ariaLabel: "Download Mujibur Rahman A's resume as a PDF",
+    // Set by vite.config.js at build time from public/*resume*.pdf.
+    enabled: __RESUME_AVAILABLE__,
   },
 };
 

@@ -81,9 +81,12 @@ image URLs at the same time.
 
 ## Resume
 
-The resume PDF is **not** included in this repository. The resume button stays
-disabled (`profile.resume.enabled` is `false`) until a real
-`public/Mujibur-Rahman-A-Resume.pdf` exists and the link is verified.
+The resume PDF is served from `public/Mujibur-Rahman-A-Resume.pdf` at
+`/Mujibur-Rahman-A-Resume.pdf`. `vite.config.js` detects a `*resume*.pdf` in
+`public/` at build time and sets `profile.resume.enabled`; if the file is
+missing, the Download Resume button is hidden instead of linking to a 404.
+
+Review the PDF for personal data before publishing.
 
 ## Deployment (Vercel)
 

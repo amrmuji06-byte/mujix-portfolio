@@ -98,6 +98,7 @@ function Hero() {
                   variant="secondary"
                   icon={Download}
                   download={profile.resume.downloadName}
+                  aria-label={profile.resume.ariaLabel}
                 >
                   {hero.ctaResume}
                 </Button>
